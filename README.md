@@ -1,4 +1,8 @@
 # 読書の山
+<img width="889" height="553" alt="AppImage" src="https://github.com/user-attachments/assets/00c25a92-a9d9-4b20-9ba0-00afebbce7c4" />
+
+> [!WARNING]
+> **WIP（Work in Progress）**: このリポジトリは現在開発途中です。実装内容や仕様は変更される可能性があります。
 
 読了した本を、ページ数に応じた厚みの3Dモデルとして机の上に平積みするWebアプリです。読んだ量が山の高さになって残るので、冊数の一覧だけでは分かりにくい達成感を画面で見られます。
 
