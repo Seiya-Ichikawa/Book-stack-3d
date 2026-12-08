@@ -53,14 +53,39 @@ npm run dev
 
 ```bash
 npm run lint      # 静的解析
+npm test          # 保存と積み位置の確認
 npm run build     # 型チェックと本番ビルド
 npm run preview   # ビルド結果の確認
 ```
-
-自動テスト用のスクリプトはまだありません。
 
 ## 環境変数とセキュリティ
 
 このアプリは環境変数を使っていません。APIキーもサーバーもありません。そのため `.env.example` は置いていません。
 
 書籍データはそれぞれのブラウザ内に残り、リポジトリには含まれません。`.env` と `.env.*` は Git の対象外です。あとからAPIキーなどを足すときは、名前と用途だけを `.env.example` に書き、値そのものはコミットしないでください。
+
+画面にも「このブラウザの中だけに残り、サーバーへは送らない」と出します。Cookie や外部への送信はないので、同意バナーは置いていません。
+
+## データの退避
+
+「書き出す」は、今の山を `book-stack-3d.json` としてダウンロードします。中身は保存と同じ JSON 配列です。「読み込む」はその配列で山を置き換えます。タイトル、ページ数、色、日時の形に合わない要素は除きます。
+
+保存に失敗したときは画面に出ます。JSON として読めない値が入っているときは、種本で上書きせず、元の文字列を書き出すか捨てるかを選べます。
+
+## 公開
+
+このリポジトリには配信先がありません。公開するときは `npm run build` の `dist/` を、HTTPS の静的ホストへ置きます。アプリにサーバーは足しません。
+
+`index.html` は短いキャッシュ、`assets/` のハッシュ付きファイルは長いキャッシュにします。次のヘッダーはホスト側で付け、3D 表示が壊れないことを確認してから有効にします。
+
+- `Content-Security-Policy`: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`
+- `X-Content-Type-Options: nosniff`
+- `Referrer-Policy: no-referrer`
+- `Permissions-Policy`: カメラ、マイク、位置情報を無効
+- HSTS は HTTPS のホストだけで有効にする
+
+`og:image` は `/og.png` です。公開 URL が決まったら、クローラ向けに絶対 URL へ変えます。
+
+戻すときは、一つ前のコミットで作り直した `dist/` を同じ場所へ置き直します。
+
+WIP の表示は、保存失敗と壊れたデータの扱い、書き出し、一覧の名前とコントラスト、独自のファビコン、上の配信手順を確認したあとで外します。

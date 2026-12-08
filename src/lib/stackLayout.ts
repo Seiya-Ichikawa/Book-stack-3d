@@ -1,5 +1,5 @@
-import type { Book, PlacedBook } from '../types'
-import { COVER_WIDTH, thicknessFromPages } from './thickness'
+import type { Book, PlacedBook } from '../types.ts'
+import { COVER_WIDTH, thicknessFromPages } from './thickness.ts'
 
 /** この高さを超える次の本から、右に新しい列を始める。 */
 export const COLUMN_MAX_HEIGHT = 6

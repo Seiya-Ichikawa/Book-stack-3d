@@ -11,15 +11,39 @@ type SceneProps = {
   onSettled: (id: string) => void
 }
 
+function supportsWebGL(): boolean {
+  try {
+    const canvas = document.createElement('canvas')
+    return Boolean(canvas.getContext('webgl2') ?? canvas.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
+
 export function Scene({ books, freshIds, onSettled }: SceneProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
+  const [webglOk, setWebglOk] = useState(supportsWebGL)
   const placed = useMemo(() => layoutBooks(books), [books])
   const hovered = placed.find((item) => item.book.id === hoveredId)?.book ?? null
   const fresh = useMemo(() => new Set(freshIds), [freshIds])
 
+  if (!webglOk) {
+    return (
+      <p className="webgl-fallback" role="status">
+        3D表示は使えないブラウザです。積んだ本は一覧で確認できます。
+      </p>
+    )
+  }
+
   return (
     <>
       <Canvas
+        onCreated={({ gl }) => {
+          gl.domElement.addEventListener('webglcontextlost', (event) => {
+            event.preventDefault()
+            setWebglOk(false)
+          })
+        }}
         camera={{ position: [6.4, 8.2, 10.6], fov: 38 }}
         dpr={[1, 2]}
         shadows

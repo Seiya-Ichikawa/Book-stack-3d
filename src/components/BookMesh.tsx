@@ -13,6 +13,10 @@ const DROP_HEIGHT = 1.8
 const DROP_SECONDS = 0.62
 const PAGE_COLOR = '#f4efe4'
 
+function motionReduced(): boolean {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
 type BookMeshProps = {
   placed: PlacedBook
   fresh: boolean
@@ -138,7 +142,7 @@ export function BookMesh({ placed, fresh, hovered, onHover, onSettled }: BookMes
     group.position.x = position[0]
     group.position.z = position[2]
     group.rotation.y = rotationY
-    if (!fresh || settled.current) {
+    if (!fresh || settled.current || motionReduced()) {
       group.position.y = position[1]
     } else if (startedAt.current === null) {
       group.position.y = position[1] + DROP_HEIGHT
@@ -148,6 +152,12 @@ export function BookMesh({ placed, fresh, hovered, onHover, onSettled }: BookMes
   useFrame(({ clock }) => {
     const group = groupRef.current
     if (!group || !fresh || settled.current) return
+    if (motionReduced()) {
+      settled.current = true
+      group.position.y = position[1]
+      onSettled(book.id)
+      return
+    }
 
     if (startedAt.current === null) startedAt.current = clock.elapsedTime
     const t = Math.min(1, (clock.elapsedTime - startedAt.current) / DROP_SECONDS)

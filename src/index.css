@@ -118,21 +118,44 @@ input {
 .book-form input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid rgba(74, 56, 36, 0.2);
+  border: 1px solid #6d5644;
   border-radius: 10px;
   background: #fffdf9;
   color: #2c241c;
 }
 
 .book-form input:focus {
-  outline: 2px solid rgba(140, 74, 58, 0.35);
-  border-color: transparent;
+  outline: 2px solid #3f332b;
+  outline-offset: 1px;
+  border-color: #3f332b;
 }
 
 .form-error {
   margin: 0;
   color: #8c3a32;
   font-size: 0.82rem;
+}
+
+.banner {
+  margin: 14px 0 0;
+  color: #8c3a32;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.banner-actions,
+.backup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.banner-actions {
+  margin-top: 6px;
+}
+
+.backup {
+  margin-top: 4px;
 }
 
 button {
@@ -166,8 +189,8 @@ button:disabled {
 }
 
 .pile-list {
+  flex-shrink: 0;
   margin-top: 18px;
-  min-height: 0;
 }
 
 .pile-list h2 {
@@ -238,6 +261,13 @@ button:disabled {
   line-height: 1.6;
 }
 
+.privacy {
+  margin: 10px 0 0;
+  color: #5c5146;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
 .hover-chip,
 .hint {
   position: absolute;
@@ -249,8 +279,20 @@ button:disabled {
 .hint {
   right: 20px;
   bottom: 16px;
-  color: rgba(44, 36, 28, 0.62);
+  color: #4e4338;
   font-size: 0.82rem;
+}
+
+.webgl-fallback {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1;
+  max-width: 280px;
+  margin: 0;
+  color: #4e4338;
+  font-size: 0.92rem;
+  line-height: 1.6;
 }
 
 .hover-chip {
@@ -280,7 +322,8 @@ button:disabled {
   }
 
   .hover-chip,
-  .hint {
+  .hint,
+  .webgl-fallback {
     top: 12px;
     right: 12px;
     bottom: auto;
